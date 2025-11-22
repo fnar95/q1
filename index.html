@@ -1,0 +1,1192 @@
+
+            <!DOCTYPE html>
+            <html lang="ar" dir="rtl">
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>النشاط التفاعلي</title>
+                <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+                <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+                <style>
+                    
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Almarai', 'Noto Sans Arabic', sans-serif;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                min-height: 100vh;
+                direction: rtl;
+                color: #333;
+                padding: 20px;
+            }
+
+            .container {
+                max-width: 900px;
+                margin: 0 auto;
+            }
+
+            .interactive-activity {
+                background: white;
+                border-radius: 15px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+                overflow: hidden;
+            }
+
+            .activity-header {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 30px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .header-content {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+            }
+
+            .activity-logo {
+                font-size: 3rem;
+            }
+
+            .activity-title-section h1 {
+                font-size: 2rem;
+                margin-bottom: 5px;
+            }
+
+            .activity-subject {
+                opacity: 0.9;
+                font-size: 1rem;
+            }
+
+            .score-display {
+                background: rgba(255,255,255,0.2);
+                padding: 15px 25px;
+                border-radius: 25px;
+                font-size: 1.2rem;
+                font-weight: 700;
+                backdrop-filter: blur(10px);
+            }
+
+            .activity-info-bar {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+                padding: 20px 30px;
+                background: #f8f9fa;
+                border-bottom: 2px solid #e2e8f0;
+            }
+
+            .info-item {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-weight: 500;
+                color: #4a5568;
+            }
+
+            .info-item i {
+                color: #667eea;
+                font-size: 1.2rem;
+            }
+
+            .instructions-section,
+            .questions-section,
+            .results-section {
+                padding: 30px;
+            }
+
+            .instructions-section h3,
+            .questions-section h3,
+            .results-section h3 {
+                color: #2d3748;
+                margin-bottom: 20px;
+                font-size: 1.5rem;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .instructions-content {
+                background: #f0f8ff;
+                padding: 20px;
+                border-radius: 10px;
+                border-right: 4px solid #667eea;
+                line-height: 1.8;
+                white-space: pre-wrap;
+            }
+
+            .interactive-question-item {
+                background: white;
+                border: 2px solid #e2e8f0;
+                border-radius: 12px;
+                padding: 25px;
+                margin-bottom: 25px;
+                transition: all 0.3s ease;
+            }
+
+            .interactive-question-item.correct {
+                border-color: #38a169;
+                background: #f0fff4;
+            }
+
+            .interactive-question-item.incorrect {
+                border-color: #e53e3e;
+                background: #fff5f5;
+            }
+
+            .question-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+                border-bottom: 2px solid #e2e8f0;
+            }
+
+            .question-number {
+                font-weight: 700;
+                color: #667eea;
+                font-size: 1.2rem;
+            }
+
+            .question-meta {
+                display: flex;
+                gap: 10px;
+            }
+
+            .question-points {
+                color: #38a169;
+                font-weight: 600;
+            }
+
+            .difficulty-badge {
+                padding: 5px 12px;
+                border-radius: 15px;
+                font-size: 0.85rem;
+                font-weight: 600;
+            }
+
+            .difficulty-easy {
+                background: #c6f6d5;
+                color: #22543d;
+            }
+
+            .difficulty-medium {
+                background: #feebc8;
+                color: #c05621;
+            }
+
+            .difficulty-hard {
+                background: #fed7d7;
+                color: #c53030;
+            }
+
+            .question-text {
+                font-size: 1.1rem;
+                font-weight: 600;
+                color: #2d3748;
+                margin-bottom: 20px;
+                line-height: 1.6;
+            }
+
+            .interactive-options {
+                display: grid;
+                gap: 12px;
+            }
+
+            .interactive-option {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 15px;
+                border: 2px solid #e2e8f0;
+                border-radius: 10px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                position: relative;
+            }
+
+            .interactive-option:hover {
+                background: #f7fafc;
+                border-color: #cbd5e0;
+            }
+
+            .interactive-option input[type="radio"] {
+                position: absolute;
+                opacity: 0;
+                cursor: pointer;
+            }
+
+            .interactive-option input[type="radio"]:checked ~ .option-letter,
+            .interactive-option input[type="radio"]:checked ~ .option-circle {
+                background: #667eea;
+                color: white;
+            }
+
+            .interactive-option.correct-selected {
+                background: #c6f6d5;
+                border-color: #38a169;
+            }
+
+            .interactive-option.incorrect-selected {
+                background: #fed7d7;
+                border-color: #e53e3e;
+            }
+
+            .option-letter,
+            .option-circle {
+                font-weight: 700;
+                color: #667eea;
+                font-size: 1.1rem;
+                min-width: 30px;
+                height: 30px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                background: #edf2f7;
+                transition: all 0.3s ease;
+            }
+
+            .option-text {
+                flex: 1;
+                font-weight: 500;
+            }
+
+            .option-feedback {
+                font-size: 1.5rem;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            }
+
+            .interactive-option.correct-selected .option-feedback::before {
+                content: '✓';
+                color: #38a169;
+                opacity: 1;
+            }
+
+            .interactive-option.incorrect-selected .option-feedback::before {
+                content: '✗';
+                color: #e53e3e;
+                opacity: 1;
+            }
+
+            .question-explanation {
+                background: #fffbe6;
+                padding: 15px;
+                border-radius: 8px;
+                margin-top: 15px;
+                border-right: 3px solid #fbbf24;
+            }
+
+            .question-explanation strong {
+                color: #d97706;
+                display: block;
+                margin-bottom: 8px;
+            }
+
+            .action-buttons {
+                display: flex;
+                gap: 15px;
+                padding: 30px;
+                padding-top: 0;
+            }
+
+            .btn-submit,
+            .btn-reset {
+                flex: 1;
+                padding: 15px 30px;
+                border: none;
+                border-radius: 10px;
+                font-size: 1.1rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .btn-submit {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+            }
+
+            .btn-submit:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            }
+
+            .btn-submit:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+
+            .btn-reset {
+                background: #f7fafc;
+                color: #4a5568;
+                border: 2px solid #e2e8f0;
+            }
+
+            .btn-reset:hover {
+                background: #edf2f7;
+                border-color: #cbd5e0;
+            }
+
+            .results-content {
+                background: linear-gradient(135deg, #f0f8ff 0%, #ffffff 100%);
+                padding: 30px;
+                border-radius: 12px;
+                border: 2px solid #667eea;
+            }
+
+            .result-item {
+                padding: 15px;
+                margin-bottom: 15px;
+                border-radius: 8px;
+                background: white;
+                border-right: 4px solid #cbd5e0;
+            }
+
+            .result-item.correct {
+                border-right-color: #38a169;
+            }
+
+            .result-item.incorrect {
+                border-right-color: #e53e3e;
+            }
+
+            .result-summary {
+                text-align: center;
+                padding: 30px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                border-radius: 12px;
+                margin-bottom: 20px;
+            }
+
+            .result-summary h4 {
+                font-size: 2rem;
+                margin-bottom: 10px;
+            }
+
+            .result-summary p {
+                font-size: 1.2rem;
+                opacity: 0.9;
+            }
+
+            .activity-footer {
+                border-top: 2px solid #e2e8f0;
+                padding: 20px 30px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                color: #718096;
+                background: #f8f9fa;
+            }
+
+            @media (max-width: 768px) {
+                .activity-header {
+                    flex-direction: column;
+                    gap: 20px;
+                }
+
+                .header-content {
+                    flex-direction: column;
+                    text-align: center;
+                }
+
+                .activity-info-bar {
+                    grid-template-columns: 1fr;
+                }
+
+                .action-buttons {
+                    flex-direction: column;
+                }
+
+                .activity-footer {
+                    flex-direction: column;
+                    gap: 10px;
+                    text-align: center;
+                }
+            }
+        
+                </style>
+            </head>
+            <body>
+                <div class="container">
+                    
+            <div class="interactive-activity" id="interactiveActivity">
+                <div class="activity-header">
+                    <div class="header-content">
+                        <div class="activity-logo">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="activity-title-section">
+                            <h1>نافس - علوم</h1>
+                            <p class="activity-subject">علوم - الثالث الإعدادي</p>
+                        </div>
+                    </div>
+                    <div class="score-display" id="scoreDisplay">النقاط: <span id="currentScore">0</span> / <span id="totalScore">15</span></div>
+                </div>
+
+                <div class="activity-info-bar">
+                    <div class="info-item">
+                        <i class="fas fa-question-circle"></i>
+                        <span>عدد الأسئلة: 15</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <span>الزمن: 30 دقيقة</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-calendar"></i>
+                        <span>الجمعة 21 نوفمبر 2025</span>
+                    </div>
+                </div>
+
+                <div class="instructions-section">
+                    <h3><i class="fas fa-info-circle"></i> تعليمات النشاط</h3>
+                    <div class="instructions-content">عزيزي الطالب/ة،
+
+أهلاً بك في النشاط التفاعلي. يرجى قراءة الأسئلة بعناية والإجابة عليها.
+
+📋 تعليمات النشاط:
+• اقرأ كل سؤال بعناية قبل الإجابة
+• اختر الإجابة الصحيحة من الخيارات المتاحة
+• يمكنك مراجعة إجاباتك قبل التسليم
+• لا تتردد في طلب المساعدة عند الحاجة
+
+⏰ الوقت المخصص: حسب طبيعة الأسئلة
+💡 تذكر: لا توجد إجابة خاطئة، المهم المحاولة والتعلم
+
+بالتوفيق</div>
+                </div>
+
+                <div class="questions-section">
+                    <h3><i class="fas fa-question-circle"></i> الأسئلة</h3>
+                    <form id="activityForm">
+                        
+            <div class="interactive-question-item" data-question-index="0">
+                <div class="question-header">
+                    <span class="question-number">السؤال 1</span>
+                    <div class="question-meta">
+                        <span class="question-points">1 نقطة</span>
+                        <span class="difficulty-badge difficulty-easy">
+                            سهل
+                        </span>
+                    </div>
+                </div>
+                <div class="question-text">الشقّ الطويل الذي ينشأ بفعل تباعد صفيحتين أرضيتين يُعرف باسم:</div>
+        <div class="interactive-options">
+                    <label class="interactive-option">
+                        <input type="radio" name="q0" value="0" data-correct="false">
+                        <span class="option-letter">A.</span>
+                        <span class="option-text">الصدع</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q0" value="1" data-correct="true">
+                        <span class="option-letter">B.</span>
+                        <span class="option-text">حفر الانهدام</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q0" value="2" data-correct="false">
+                        <span class="option-letter">C.</span>
+                        <span class="option-text">بقعة ساخنة</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q0" value="3" data-correct="false">
+                        <span class="option-letter">D.</span>
+                        <span class="option-text">الصفيحة</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                </div>
+                <div class="question-explanation" style="display: none;">
+                    <strong><i class="fas fa-lightbulb"></i> الشرح:</strong>
+                    <p>حفر الانهدام تتكون نتيجة تباعد الصفائح مما يؤدي إلى هبوط الكتل الصخرية.</p>
+                </div>
+            </div>
+            <div class="interactive-question-item" data-question-index="1">
+                <div class="question-header">
+                    <span class="question-number">السؤال 2</span>
+                    <div class="question-meta">
+                        <span class="question-points">1 نقطة</span>
+                        <span class="difficulty-badge difficulty-easy">
+                            سهل
+                        </span>
+                    </div>
+                </div>
+                <div class="question-text">الغلاف الصخري يتألف من:</div>
+        <div class="interactive-options">
+                    <label class="interactive-option">
+                        <input type="radio" name="q1" value="0" data-correct="false">
+                        <span class="option-letter">A.</span>
+                        <span class="option-text">القشرة الأرضية فقط</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q1" value="1" data-correct="false">
+                        <span class="option-letter">B.</span>
+                        <span class="option-text">الوشاح فقط</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q1" value="2" data-correct="true">
+                        <span class="option-letter">C.</span>
+                        <span class="option-text">القشرة الأرضية والوشاح</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q1" value="3" data-correct="false">
+                        <span class="option-letter">D.</span>
+                        <span class="option-text">صفائح معدنية</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                </div>
+                <div class="question-explanation" style="display: none;">
+                    <strong><i class="fas fa-lightbulb"></i> الشرح:</strong>
+                    <p>الغلاف الصخري يشمل القشرة الأرضية والجزء العلوي الصلب من الوشاح.</p>
+                </div>
+            </div>
+            <div class="interactive-question-item" data-question-index="2">
+                <div class="question-header">
+                    <span class="question-number">السؤال 3</span>
+                    <div class="question-meta">
+                        <span class="question-points">1 نقطة</span>
+                        <span class="difficulty-badge difficulty-easy">
+                            سهل
+                        </span>
+                    </div>
+                </div>
+                <div class="question-text">تتحرك الصفائح الأرضية على طبقة لَدِنة من الستار تُسمى الغلاف:</div>
+        <div class="interactive-options">
+                    <label class="interactive-option">
+                        <input type="radio" name="q2" value="0" data-correct="false">
+                        <span class="option-letter">A.</span>
+                        <span class="option-text">المالي</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q2" value="1" data-correct="false">
+                        <span class="option-letter">B.</span>
+                        <span class="option-text">المانع</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q2" value="2" data-correct="false">
+                        <span class="option-letter">C.</span>
+                        <span class="option-text">الجوي</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q2" value="3" data-correct="true">
+                        <span class="option-letter">D.</span>
+                        <span class="option-text">المائع</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                </div>
+                <div class="question-explanation" style="display: none;">
+                    <strong><i class="fas fa-lightbulb"></i> الشرح:</strong>
+                    <p>الغلاف المائع (الأستينوسفير) يمثل طبقة لَدِنة تساعد الصفائح على الحركة.</p>
+                </div>
+            </div>
+            <div class="interactive-question-item" data-question-index="3">
+                <div class="question-header">
+                    <span class="question-number">السؤال 4</span>
+                    <div class="question-meta">
+                        <span class="question-points">1 نقطة</span>
+                        <span class="difficulty-badge difficulty-medium">
+                            متوسط
+                        </span>
+                    </div>
+                </div>
+                <div class="question-text">تحدث معظم الزلازل عند حدود الصفائح حيث:</div>
+        <div class="interactive-options">
+                    <label class="interactive-option">
+                        <input type="radio" name="q3" value="0" data-correct="false">
+                        <span class="option-letter">A.</span>
+                        <span class="option-text">تتصادم الصفائح الأرضية</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q3" value="1" data-correct="false">
+                        <span class="option-letter">B.</span>
+                        <span class="option-text">تتحرك بمحاذاة بعضها البعض</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q3" value="2" data-correct="false">
+                        <span class="option-letter">C.</span>
+                        <span class="option-text">تبتعد بعضها عن بعض</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q3" value="3" data-correct="true">
+                        <span class="option-letter">D.</span>
+                        <span class="option-text">جميع ما ذكر</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                </div>
+                <div class="question-explanation" style="display: none;">
+                    <strong><i class="fas fa-lightbulb"></i> الشرح:</strong>
+                    <p>تحدث الزلازل في الأنواع الثلاثة من الحدود: المتقاربة والمتباعدة والتحويلية.</p>
+                </div>
+            </div>
+            <div class="interactive-question-item" data-question-index="4">
+                <div class="question-header">
+                    <span class="question-number">السؤال 5</span>
+                    <div class="question-meta">
+                        <span class="question-points">1 نقطة</span>
+                        <span class="difficulty-badge difficulty-medium">
+                            متوسط
+                        </span>
+                    </div>
+                </div>
+                <div class="question-text">تحدث معظم الزلازل والبراكين:</div>
+        <div class="interactive-options">
+                    <label class="interactive-option">
+                        <input type="radio" name="q4" value="0" data-correct="false">
+                        <span class="option-letter">A.</span>
+                        <span class="option-text">داخل الصفائح</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q4" value="1" data-correct="false">
+                        <span class="option-letter">B.</span>
+                        <span class="option-text">عند دائرة الاستواء</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q4" value="2" data-correct="true">
+                        <span class="option-letter">C.</span>
+                        <span class="option-text">عند حدود الصفائح</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q4" value="3" data-correct="false">
+                        <span class="option-letter">D.</span>
+                        <span class="option-text">لا مكان ثابت لها</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                </div>
+                <div class="question-explanation" style="display: none;">
+                    <strong><i class="fas fa-lightbulb"></i> الشرح:</strong>
+                    <p>ترتبط الزلازل والبراكين ارتباطًا وثيقًا بحدود الصفائح.</p>
+                </div>
+            </div>
+            <div class="interactive-question-item" data-question-index="5">
+                <div class="question-header">
+                    <span class="question-number">السؤال 6</span>
+                    <div class="question-meta">
+                        <span class="question-points">1 نقطة</span>
+                        <span class="difficulty-badge difficulty-medium">
+                            متوسط
+                        </span>
+                    </div>
+                </div>
+                <div class="question-text">تتحرك الصفائح الأرضية بفعل:</div>
+        <div class="interactive-options">
+                    <label class="interactive-option">
+                        <input type="radio" name="q5" value="0" data-correct="true">
+                        <span class="option-letter">A.</span>
+                        <span class="option-text">تيارات الحمل</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q5" value="1" data-correct="false">
+                        <span class="option-letter">B.</span>
+                        <span class="option-text">الموجات الزلزالية</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q5" value="2" data-correct="false">
+                        <span class="option-letter">C.</span>
+                        <span class="option-text">تفاعلات نووية</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q5" value="3" data-correct="false">
+                        <span class="option-letter">D.</span>
+                        <span class="option-text">الصدوع</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                </div>
+                <div class="question-explanation" style="display: none;">
+                    <strong><i class="fas fa-lightbulb"></i> الشرح:</strong>
+                    <p>تيارات الحمل في باطن الأرض تولد حركة الصفائح.</p>
+                </div>
+            </div>
+            <div class="interactive-question-item" data-question-index="6">
+                <div class="question-header">
+                    <span class="question-number">السؤال 7</span>
+                    <div class="question-meta">
+                        <span class="question-points">1 نقطة</span>
+                        <span class="difficulty-badge difficulty-easy">
+                            سهل
+                        </span>
+                    </div>
+                </div>
+                <div class="question-text">تمثل الصفائح الأرضية أجزاء ضخمة من القشرة والوشاح العلوي تتحرك ببطء.</div>
+        
+                <div class="interactive-options">
+                    <label class="interactive-option">
+                        <input type="radio" name="q6" value="true" data-correct="true">
+                        <span class="option-circle">●</span>
+                        <span class="option-text">صحيح</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                    <label class="interactive-option">
+                        <input type="radio" name="q6" value="false" data-correct="false">
+                        <span class="option-circle">●</span>
+                        <span class="option-text">خطأ</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                </div>
+            
+                <div class="question-explanation" style="display: none;">
+                    <strong><i class="fas fa-lightbulb"></i> الشرح:</strong>
+                    <p>هذا صحيح وفق نظرية الصفائح الأرضية.</p>
+                </div>
+            </div>
+            <div class="interactive-question-item" data-question-index="7">
+                <div class="question-header">
+                    <span class="question-number">السؤال 8</span>
+                    <div class="question-meta">
+                        <span class="question-points">1 نقطة</span>
+                        <span class="difficulty-badge difficulty-medium">
+                            متوسط
+                        </span>
+                    </div>
+                </div>
+                <div class="question-text">حدود الصفائح المتقاربة تؤدي غالبًا إلى تكوين براكين.</div>
+        
+                <div class="interactive-options">
+                    <label class="interactive-option">
+                        <input type="radio" name="q7" value="true" data-correct="true">
+                        <span class="option-circle">●</span>
+                        <span class="option-text">صحيح</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                    <label class="interactive-option">
+                        <input type="radio" name="q7" value="false" data-correct="false">
+                        <span class="option-circle">●</span>
+                        <span class="option-text">خطأ</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                </div>
+            
+                <div class="question-explanation" style="display: none;">
+                    <strong><i class="fas fa-lightbulb"></i> الشرح:</strong>
+                    <p>عند التقارب يحدث اندساس ينتج عنه نشاط بركاني.</p>
+                </div>
+            </div>
+            <div class="interactive-question-item" data-question-index="8">
+                <div class="question-header">
+                    <span class="question-number">السؤال 9</span>
+                    <div class="question-meta">
+                        <span class="question-points">1 نقطة</span>
+                        <span class="difficulty-badge difficulty-medium">
+                            متوسط
+                        </span>
+                    </div>
+                </div>
+                <div class="question-text">الطبقة التي تتحرك فوقها الصفائح الأرضية تُسمى الغلاف ______.</div>
+        
+                <div class="question-explanation" style="display: none;">
+                    <strong><i class="fas fa-lightbulb"></i> الشرح:</strong>
+                    <p>الغلاف المائع هو الجزء اللدن الذي يسمح بالحركة.</p>
+                </div>
+            </div>
+            <div class="interactive-question-item" data-question-index="9">
+                <div class="question-header">
+                    <span class="question-number">السؤال 10</span>
+                    <div class="question-meta">
+                        <span class="question-points">1 نقطة</span>
+                        <span class="difficulty-badge difficulty-hard">
+                            صعب
+                        </span>
+                    </div>
+                </div>
+                <div class="question-text">البقعة الساخنة عبارة عن منطقة ثابتة ترتفع منها مادة ______ عبر الستار.</div>
+        
+                <div class="question-explanation" style="display: none;">
+                    <strong><i class="fas fa-lightbulb"></i> الشرح:</strong>
+                    <p>ترتفع الصهارة من أعماق الأرض فتسبب تشكل الجزر البركانية.</p>
+                </div>
+            </div>
+            <div class="interactive-question-item" data-question-index="10">
+                <div class="question-header">
+                    <span class="question-number">السؤال 11</span>
+                    <div class="question-meta">
+                        <span class="question-points">1 نقطة</span>
+                        <span class="difficulty-badge difficulty-medium">
+                            متوسط
+                        </span>
+                    </div>
+                </div>
+                <div class="question-text">من أمثلة حفر الانهدام:</div>
+        <div class="interactive-options">
+                    <label class="interactive-option">
+                        <input type="radio" name="q10" value="0" data-correct="true">
+                        <span class="option-letter">A.</span>
+                        <span class="option-text">البحر الأحمر</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q10" value="1" data-correct="false">
+                        <span class="option-letter">B.</span>
+                        <span class="option-text">جبال الهملايا</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q10" value="2" data-correct="false">
+                        <span class="option-letter">C.</span>
+                        <span class="option-text">البقاع اللبناني</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q10" value="3" data-correct="false">
+                        <span class="option-letter">D.</span>
+                        <span class="option-text">جبال الألب</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                </div>
+                <div class="question-explanation" style="display: none;">
+                    <strong><i class="fas fa-lightbulb"></i> الشرح:</strong>
+                    <p>البحر الأحمر مثال واضح على تباعد الصفائح وتكوّن حفر الانهدام.</p>
+                </div>
+            </div>
+            <div class="interactive-question-item" data-question-index="11">
+                <div class="question-header">
+                    <span class="question-number">السؤال 12</span>
+                    <div class="question-meta">
+                        <span class="question-points">1 نقطة</span>
+                        <span class="difficulty-badge difficulty-medium">
+                            متوسط
+                        </span>
+                    </div>
+                </div>
+                <div class="question-text">حدود الصفائح المتباعدة تؤدي إلى تكوين براكين جديدة في قاع البحر.</div>
+        
+                <div class="interactive-options">
+                    <label class="interactive-option">
+                        <input type="radio" name="q11" value="true" data-correct="true">
+                        <span class="option-circle">●</span>
+                        <span class="option-text">صحيح</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                    <label class="interactive-option">
+                        <input type="radio" name="q11" value="false" data-correct="false">
+                        <span class="option-circle">●</span>
+                        <span class="option-text">خطأ</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                </div>
+            
+                <div class="question-explanation" style="display: none;">
+                    <strong><i class="fas fa-lightbulb"></i> الشرح:</strong>
+                    <p>تخرج الصهارة من الشقوق فتكوّن قشرة جديدة.</p>
+                </div>
+            </div>
+            <div class="interactive-question-item" data-question-index="12">
+                <div class="question-header">
+                    <span class="question-number">السؤال 13</span>
+                    <div class="question-meta">
+                        <span class="question-points">1 نقطة</span>
+                        <span class="difficulty-badge difficulty-medium">
+                            متوسط
+                        </span>
+                    </div>
+                </div>
+                <div class="question-text">أي مما يلي يصف الغلاف المائع بشكل صحيح؟</div>
+        <div class="interactive-options">
+                    <label class="interactive-option">
+                        <input type="radio" name="q12" value="0" data-correct="false">
+                        <span class="option-letter">A.</span>
+                        <span class="option-text">صلب تمامًا</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q12" value="1" data-correct="false">
+                        <span class="option-letter">B.</span>
+                        <span class="option-text">سائل كاملًا</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q12" value="2" data-correct="true">
+                        <span class="option-letter">C.</span>
+                        <span class="option-text">لدن قابل للانسياب</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q12" value="3" data-correct="false">
+                        <span class="option-letter">D.</span>
+                        <span class="option-text">غازي</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                </div>
+                <div class="question-explanation" style="display: none;">
+                    <strong><i class="fas fa-lightbulb"></i> الشرح:</strong>
+                    <p>الغلاف المائع مادة لَدِنة شبه منصهرة تسمح بحركة الصفائح.</p>
+                </div>
+            </div>
+            <div class="interactive-question-item" data-question-index="13">
+                <div class="question-header">
+                    <span class="question-number">السؤال 14</span>
+                    <div class="question-meta">
+                        <span class="question-points">1 نقطة</span>
+                        <span class="difficulty-badge difficulty-easy">
+                            سهل
+                        </span>
+                    </div>
+                </div>
+                <div class="question-text">الصدع هو كسر في القشرة تتحرك على جانبيه ______.</div>
+        
+                <div class="question-explanation" style="display: none;">
+                    <strong><i class="fas fa-lightbulb"></i> الشرح:</strong>
+                    <p>تتحرك الكتل الصخرية مسببة زلازل.</p>
+                </div>
+            </div>
+            <div class="interactive-question-item" data-question-index="14">
+                <div class="question-header">
+                    <span class="question-number">السؤال 15</span>
+                    <div class="question-meta">
+                        <span class="question-points">1 نقطة</span>
+                        <span class="difficulty-badge difficulty-hard">
+                            صعب
+                        </span>
+                    </div>
+                </div>
+                <div class="question-text">تتميز الحدود التحويلية (الجانبية) بأنها:</div>
+        <div class="interactive-options">
+                    <label class="interactive-option">
+                        <input type="radio" name="q14" value="0" data-correct="false">
+                        <span class="option-letter">A.</span>
+                        <span class="option-text">تتقارب الصفائح</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q14" value="1" data-correct="false">
+                        <span class="option-letter">B.</span>
+                        <span class="option-text">تتباعد الصفائح</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q14" value="2" data-correct="true">
+                        <span class="option-letter">C.</span>
+                        <span class="option-text">تنزلق الصفائح بمحاذاة بعضها</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                
+                    <label class="interactive-option">
+                        <input type="radio" name="q14" value="3" data-correct="false">
+                        <span class="option-letter">D.</span>
+                        <span class="option-text">تنصهر الصفائح</span>
+                        <span class="option-feedback"></span>
+                    </label>
+                </div>
+                <div class="question-explanation" style="display: none;">
+                    <strong><i class="fas fa-lightbulb"></i> الشرح:</strong>
+                    <p>الحدود التحويلية يحدث فيها انزلاق جانبي يؤدي لزلازل قوية.</p>
+                </div>
+            </div>
+                    </form>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" class="btn-submit" id="submitBtn">
+                        <i class="fas fa-check-circle"></i> تسليم الإجابات
+                    </button>
+                    <button type="button" class="btn-reset" id="resetBtn">
+                        <i class="fas fa-redo"></i> إعادة المحاولة
+                    </button>
+                </div>
+
+                <div class="results-section" id="resultsSection" style="display: none;">
+                    <h3><i class="fas fa-chart-bar"></i> النتائج</h3>
+                    <div class="results-content" id="resultsContent"></div>
+                </div>
+
+                <div class="activity-footer">
+                    <div class="teacher-info">
+                        <p><i class="fas fa-chalkboard-teacher"></i> <strong>المعلم:</strong> فاضل المبارك</p>
+                    </div>
+                    <div class="creation-date">
+                        <p><i class="fas fa-calendar"></i> تاريخ الإنشاء: الجمعة 21 نوفمبر 2025</p>
+                    </div>
+                </div>
+            </div>
+        
+                </div>
+                <script>
+                    
+            const activityData = {"student_info":{"student_name":"","required":true,"instructions":"يرجى من الطالب كتابة اسمه هنا، هذه الخانة إلزامية."},"activity_info":{"title":"نافس - علوم","subject":"علوم","grade":"الثالث الإعدادي","total_questions":15,"difficulty":"mixed","estimated_time":"30 دقيقة"},"questions":[{"id":1,"type":"multiple_choice","question":"الشقّ الطويل الذي ينشأ بفعل تباعد صفيحتين أرضيتين يُعرف باسم:","options":["الصدع","حفر الانهدام","بقعة ساخنة","الصفيحة"],"correct_answer":1,"explanation":"حفر الانهدام تتكون نتيجة تباعد الصفائح مما يؤدي إلى هبوط الكتل الصخرية.","points":1,"difficulty":"easy"},{"id":2,"type":"multiple_choice","question":"الغلاف الصخري يتألف من:","options":["القشرة الأرضية فقط","الوشاح فقط","القشرة الأرضية والوشاح","صفائح معدنية"],"correct_answer":2,"explanation":"الغلاف الصخري يشمل القشرة الأرضية والجزء العلوي الصلب من الوشاح.","points":1,"difficulty":"easy"},{"id":3,"type":"multiple_choice","question":"تتحرك الصفائح الأرضية على طبقة لَدِنة من الستار تُسمى الغلاف:","options":["المالي","المانع","الجوي","المائع"],"correct_answer":3,"explanation":"الغلاف المائع (الأستينوسفير) يمثل طبقة لَدِنة تساعد الصفائح على الحركة.","points":1,"difficulty":"easy"},{"id":4,"type":"multiple_choice","question":"تحدث معظم الزلازل عند حدود الصفائح حيث:","options":["تتصادم الصفائح الأرضية","تتحرك بمحاذاة بعضها البعض","تبتعد بعضها عن بعض","جميع ما ذكر"],"correct_answer":3,"explanation":"تحدث الزلازل في الأنواع الثلاثة من الحدود: المتقاربة والمتباعدة والتحويلية.","points":1,"difficulty":"medium"},{"id":5,"type":"multiple_choice","question":"تحدث معظم الزلازل والبراكين:","options":["داخل الصفائح","عند دائرة الاستواء","عند حدود الصفائح","لا مكان ثابت لها"],"correct_answer":2,"explanation":"ترتبط الزلازل والبراكين ارتباطًا وثيقًا بحدود الصفائح.","points":1,"difficulty":"medium"},{"id":6,"type":"multiple_choice","question":"تتحرك الصفائح الأرضية بفعل:","options":["تيارات الحمل","الموجات الزلزالية","تفاعلات نووية","الصدوع"],"correct_answer":0,"explanation":"تيارات الحمل في باطن الأرض تولد حركة الصفائح.","points":1,"difficulty":"medium"},{"id":7,"type":"true_false","question":"تمثل الصفائح الأرضية أجزاء ضخمة من القشرة والوشاح العلوي تتحرك ببطء.","correct_answer":true,"explanation":"هذا صحيح وفق نظرية الصفائح الأرضية.","points":1,"difficulty":"easy"},{"id":8,"type":"true_false","question":"حدود الصفائح المتقاربة تؤدي غالبًا إلى تكوين براكين.","correct_answer":true,"explanation":"عند التقارب يحدث اندساس ينتج عنه نشاط بركاني.","points":1,"difficulty":"medium"},{"id":9,"type":"fill_in_blank","question":"الطبقة التي تتحرك فوقها الصفائح الأرضية تُسمى الغلاف ______.","correct_answer":"المائع","explanation":"الغلاف المائع هو الجزء اللدن الذي يسمح بالحركة.","points":1,"difficulty":"medium"},{"id":10,"type":"fill_in_blank","question":"البقعة الساخنة عبارة عن منطقة ثابتة ترتفع منها مادة ______ عبر الستار.","correct_answer":"منصهرة","explanation":"ترتفع الصهارة من أعماق الأرض فتسبب تشكل الجزر البركانية.","points":1,"difficulty":"hard"},{"id":11,"type":"multiple_choice","question":"من أمثلة حفر الانهدام:","options":["البحر الأحمر","جبال الهملايا","البقاع اللبناني","جبال الألب"],"correct_answer":0,"explanation":"البحر الأحمر مثال واضح على تباعد الصفائح وتكوّن حفر الانهدام.","points":1,"difficulty":"medium"},{"id":12,"type":"true_false","question":"حدود الصفائح المتباعدة تؤدي إلى تكوين براكين جديدة في قاع البحر.","correct_answer":true,"explanation":"تخرج الصهارة من الشقوق فتكوّن قشرة جديدة.","points":1,"difficulty":"medium"},{"id":13,"type":"multiple_choice","question":"أي مما يلي يصف الغلاف المائع بشكل صحيح؟","options":["صلب تمامًا","سائل كاملًا","لدن قابل للانسياب","غازي"],"correct_answer":2,"explanation":"الغلاف المائع مادة لَدِنة شبه منصهرة تسمح بحركة الصفائح.","points":1,"difficulty":"medium"},{"id":14,"type":"fill_in_blank","question":"الصدع هو كسر في القشرة تتحرك على جانبيه ______.","correct_answer":"الكتل الصخرية","explanation":"تتحرك الكتل الصخرية مسببة زلازل.","points":1,"difficulty":"easy"},{"id":15,"type":"multiple_choice","question":"تتميز الحدود التحويلية (الجانبية) بأنها:","options":["تتقارب الصفائح","تتباعد الصفائح","تنزلق الصفائح بمحاذاة بعضها","تنصهر الصفائح"],"correct_answer":2,"explanation":"الحدود التحويلية يحدث فيها انزلاق جانبي يؤدي لزلازل قوية.","points":1,"difficulty":"hard"}]};
+            let userAnswers = {};
+            let isSubmitted = false;
+
+            document.getElementById('submitBtn').addEventListener('click', submitActivity);
+            document.getElementById('resetBtn').addEventListener('click', resetActivity);
+
+            function submitActivity() {
+                if (isSubmitted) return;
+                
+                const form = document.getElementById('activityForm');
+                const questions = activityData.questions;
+                let correctCount = 0;
+                let results = [];
+
+                questions.forEach((question, index) => {
+                    const questionItem = document.querySelector(`[data-question-index="${index}"]`);
+                    const selectedInput = form.querySelector(`input[name="q${index}"]:checked`);
+                    
+                    if (selectedInput) {
+                        const isCorrect = selectedInput.dataset.correct === 'true';
+                        const selectedOption = selectedInput.closest('.interactive-option');
+                        
+                        if (isCorrect) {
+                            correctCount++;
+                            questionItem.classList.add('correct');
+                            selectedOption.classList.add('correct-selected');
+                        } else {
+                            questionItem.classList.add('incorrect');
+                            selectedOption.classList.add('incorrect-selected');
+                        }
+
+                        // Show explanation
+                        const explanation = questionItem.querySelector('.question-explanation');
+                        if (explanation) {
+                            explanation.style.display = 'block';
+                        }
+
+                        results.push({
+                            question: question.question,
+                            correct: isCorrect,
+                            explanation: question.explanation
+                        });
+                    }
+
+                    // Disable all inputs for this question
+                    form.querySelectorAll(`input[name="q${index}"]`).forEach(input => {
+                        input.disabled = true;
+                    });
+                });
+
+                // Update score
+                const scoreElement = document.getElementById('currentScore');
+                if (scoreElement) {
+                    scoreElement.textContent = correctCount;
+                }
+
+                // Show results
+                showResults(correctCount, questions.length, results);
+                
+                isSubmitted = true;
+                document.getElementById('submitBtn').disabled = true;
+            }
+
+            function showResults(correct, total, results) {
+                const resultsSection = document.getElementById('resultsSection');
+                const resultsContent = document.getElementById('resultsContent');
+                
+                const percentage = Math.round((correct / total) * 100);
+                let emoji = '😊';
+                let message = 'أحسنت!';
+                
+                if (percentage >= 90) {
+                    emoji = '🎉';
+                    message = 'ممتاز جداً!';
+                } else if (percentage >= 70) {
+                    emoji = '😊';
+                    message = 'أحسنت!';
+                } else if (percentage >= 50) {
+                    emoji = '🙂';
+                    message = 'جيد، يمكنك تحسين أدائك!';
+                } else {
+                    emoji = '💪';
+                    message = 'حاول مرة أخرى!';
+                }
+
+                resultsContent.innerHTML = `
+                    <div class="result-summary">
+                        <div style="font-size: 4rem; margin-bottom: 15px;">${emoji}</div>
+                        <h4>${message}</h4>
+                        <p>حصلت على <strong>${correct}</strong> من <strong>${total}</strong> نقطة (${percentage}%)</p>
+                    </div>
+                    <div class="results-list">
+                        ${results.map((result, index) => `
+                            <div class="result-item ${result.correct ? 'correct' : 'incorrect'}">
+                                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                                    <span style="font-size: 1.5rem;">${result.correct ? '✓' : '✗'}</span>
+                                    <strong>السؤال ${index + 1}:</strong>
+                                    <span style="color: ${result.correct ? '#38a169' : '#e53e3e'}; font-weight: 600;">
+                                        ${result.correct ? 'صحيح' : 'خطأ'}
+                                    </span>
+                                </div>
+                                <p style="color: #4a5568; margin-bottom: 10px;">${result.question}</p>
+                                ${result.explanation ? `
+                                    <div style="background: #fffbe6; padding: 10px; border-radius: 6px; border-right: 3px solid #fbbf24;">
+                                        <strong style="color: #d97706;">💡 الشرح:</strong>
+                                        <p style="margin-top: 5px; color: #595959;">${result.explanation}</p>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+
+                resultsSection.style.display = 'block';
+                resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            function resetActivity() {
+                if (confirm('هل تريد إعادة المحاولة؟ سيتم حذف جميع إجاباتك.')) {
+                    location.reload();
+                }
+            }
+
+            // Prevent form submission
+            document.getElementById('activityForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+            });
+        
+                </script>
+            </body>
+            </html>
+        
